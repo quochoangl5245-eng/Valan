@@ -1,0 +1,315 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Chúc Tết Người Yêu Của Anh ♡ - Năm Mới Bình An</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%);
+            color: #222;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .container {
+            text-align: center;
+            width: 92%;
+            max-width: 780px;
+            padding: 2.5vh 4vw;
+            margin: 0 auto;
+            z-index: 2;
+            animation: fadeIn 2s ease-out;
+        }
+
+        h1 {
+            font-size: clamp(2.4rem, 7.5vw, 3.8rem);
+            color: #c62828;
+            margin: 1vh 0 1.5vh;
+            text-shadow: 0 3px 10px rgba(200,40,40,0.35);
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            line-height: 1.1;
+            white-space: nowrap;
+        }
+
+        .subtitle {
+            font-size: clamp(1.3rem, 4.2vw, 1.7rem);
+            color: #1a1a1a;
+            margin: 1vh 0 2.5vh;
+            font-weight: 500;
+            line-height: 1.3;
+        }
+
+        .message {
+            font-size: clamp(1rem, 3.3vw, 1.32rem);
+            line-height: 1.65;
+            margin: 0 auto 2.5vh;
+            color: #2c2c2c;
+            background: rgba(255,255,255,0.84);
+            padding: 3vh 5vw;
+            border-radius: 20px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.14);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.55);
+        }
+
+            .message p {
+                margin-bottom: 1.4vh;
+            }
+
+        .highlight {
+            color: #d81b60;
+            font-weight: 700;
+        }
+
+        .heart {
+            color: #e53935;
+            font-size: clamp(1.5rem, 4.8vw, 2rem);
+            animation: beat 1.6s infinite;
+            margin: 0 0.35em;
+        }
+        /* Nút nhạc */
+        .music-control {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            z-index: 10;
+            background: rgba(255,255,255,0.92);
+            border: none;
+            border-radius: 50%;
+            width: 3.2rem;
+            height: 3.2rem;
+            font-size: 1.6rem;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+            transition: all 0.25s;
+        }
+
+            .music-control:hover {
+                transform: scale(1.08);
+            }
+
+        .music-notice {
+            position: fixed;
+            bottom: 4.8rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 0.6rem 1.4rem;
+            border-radius: 2rem;
+            font-size: 0.95rem;
+            z-index: 10;
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+        /* Nút chuyển trang - đặt ở dưới bên phải */
+        .next-page-btn {
+            position: fixed;
+            bottom: 1rem;
+            right: 5rem; /* Cách nút nhạc một khoảng để không chồng lên */
+            z-index: 10;
+            background: linear-gradient(135deg, #ff4d6d, #e84393);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 28px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(232, 67, 147, 0.5);
+            transition: all 0.3s ease;
+        }
+
+            .next-page-btn:hover {
+                transform: translateY(-3px) scale(1.05);
+                box-shadow: 0 10px 30px rgba(232, 67, 147, 0.7);
+            }
+        /* Hiệu ứng */
+        .fireworks {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            opacity: 0;
+            animation: firework 5s infinite;
+        }
+
+        @keyframes firework {
+            0% {
+                transform: translateY(100vh) scale(0.1);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+                transform: translateY(55vh) scale(1);
+            }
+
+            25% {
+                transform: translateY(30vh) scale(1.3);
+            }
+
+            45% {
+                transform: translateY(10vh) translateX(70px) scale(0.6);
+                opacity: 0.8;
+            }
+
+            75% {
+                transform: translateY(-50vh) translateX(-100px) scale(0.2);
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+
+        @keyframes beat {
+            0%,100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.3);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(2rem);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .snowflake {
+            position: absolute;
+            width: 7px;
+            height: 7px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0.8;
+            pointer-events: none;
+            animation: snowfall linear infinite;
+        }
+
+        @keyframes snowfall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="fireworks" id="fireworks"></div>
+
+    <div class="container">
+        <h1>Chúc Mừng Năm Mới! ❤️</h1>
+        <div class="subtitle">Gửi đến <span class="highlight">Trần Thị Bích Vân</span></div>
+        <div class="message">
+            <p>Chúc Vân năm mới hạnh phúc bên gia đình</p>
+            <p>Hoàng mong năm mới này:<br /> Vân luôn <span class="highlight">cười thật nhiều</span>, luôn <span class="highlight">khỏe mạnh</span>, luôn được <span class="highlight">yêu thương</span> và là <strong>Người Đồng Hành</strong> cùng Hoàng ♡</p>
+            <p>Chúc Vân <strong>Tết Nguyên Đán 2026</strong> thật vui vẻ, luôn yêu thương bản thân và gia đình nhiều hơn</p>
+            <p style="margin-top: 2.2vh; font-size: 1.35em;">
+                Yêu Vân <span class="heart">❤️</span><span class="heart">❤️</span><span class="heart">❤️</span>
+            </p>
+        </div>
+    </div>
+
+    <iframe id="musicPlayer" width="0" height="0"
+            src="https://www.youtube.com/embed/T3rdNyvk1bY?autoplay=1&mute=1&loop=1&playlist=T3rdNyvk1bY&controls=0&modestbranding=1&showinfo=0&rel=0&iv_load_policy=3"
+            frameborder="0" allow="autoplay; encrypted-media"></iframe>
+
+    <button class="music-control" id="musicBtn">🔇</button>
+    <div class="music-notice" id="notice">Nhạc đã bật! 🎶</div>
+
+    <!-- Nút chuyển trang - đặt ở dưới bên phải -->
+    <button class="next-page-btn" onclick="window.location.href = '../hh/bt.html'">
+        Tiếp theo ❤️
+    </button>
+
+    <script>
+        const player = document.getElementById('musicPlayer');
+        const btn = document.getElementById('musicBtn');
+        const notice = document.getElementById('notice');
+        let isMuted = true;
+
+        function unmuteAudio() {
+            if (isMuted) {
+                player.src = player.src.replace('&mute=1', '');
+                isMuted = false;
+                btn.textContent = '🔊';
+                notice.style.opacity = '1';
+                setTimeout(() => notice.style.opacity = '0', 2800);
+            }
+        }
+
+        document.body.addEventListener('click', unmuteAudio, { once: true });
+
+        btn.addEventListener('click', e => {
+            e.stopPropagation();
+            if (isMuted) {
+                player.src = player.src.replace('&mute=1', '');
+                isMuted = false;
+                btn.textContent = '🔊';
+            } else {
+                player.src += '&mute=1';
+                isMuted = true;
+                btn.textContent = '🔇';
+            }
+        });
+
+        function createFirework() {
+            const fw = document.createElement('div');
+            fw.className = 'particle';
+            fw.style.left = Math.random() * 100 + 'vw';
+            fw.style.background = `hsl(${Math.random() * 360}, 90%, 65%)`;
+            fw.style.animationDelay = Math.random() * 5 + 's';
+            document.getElementById('fireworks').appendChild(fw);
+            setTimeout(() => fw.remove(), 8000);
+        }
+        setInterval(createFirework, 600);
+
+        function createSnowflake() {
+            const snow = document.createElement('div');
+            snow.className = 'snowflake';
+            snow.style.left = Math.random() * 100 + 'vw';
+            snow.style.animationDuration = (Math.random() * 12 + 12) + 's';
+            snow.style.opacity = Math.random() * 0.4 + 0.5;
+            const size = Math.random() * 5 + 4;
+            snow.style.width = snow.style.height = size + 'px';
+            document.body.appendChild(snow);
+            setTimeout(() => snow.remove(), 25000);
+        }
+        setInterval(createSnowflake, 500);
+    </script>
+</body>
+</html>
